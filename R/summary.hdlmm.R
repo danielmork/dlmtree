@@ -39,7 +39,8 @@ summary.hdlmm <- function(x, conf.level = 0.95, mcmc = FALSE, ...)
               "pip"           = pip_df,
               "gamma.mean"    = gamma.mean,
               "gamma.ci"      = gamma.ci,
-              "formula"       = x$formula)
+              "formula"       = x$formula,
+              "dropped.covar" = x$droppedCovar)
   
   class(ret) <- "summary.hdlmm"
   

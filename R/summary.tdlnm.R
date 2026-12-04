@@ -100,7 +100,9 @@ summary.tdlnm <- function(x, conf.level = 0.95, pred.at = NULL, cenval = 0, expo
               "gamma.ci"          = gamma.ci,
               "splitProb"         = splitProb,
               "splitIter"         = splitIter,
-              "formula"           = x$formula)
+              "formula"           = x$formula,
+              "droppedCovar"      = x$droppedCovar,
+              "droppedCovar.zi"   = x$droppedCovar.zi)
   
   mcmc.samples <- list()    
   if (mcmc) {

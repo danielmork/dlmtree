@@ -62,8 +62,8 @@ print.summary.tdlmm <- function(x, digits = 3, ...)
   # Print fixed effect coefficient results (ZINB - Binary)
   if (x$ctr$response == "zinb") {
     cat("\nFixed effects (ZI model):\n")
-    if (length(x$dropped.covar) > 0) {
-      cat("dropped collinear covariates:", paste(x$dropped.covar, collapse = ", "),"\n")
+    if (length(x$dropped.covar.zi) > 0) {
+      cat("dropped collinear covariates:", paste(x$dropped.covar.zi, collapse = ", "),"\n")
     }
       
     b1.out <- data.frame("Mean" = round(x$b1.mean, digits),

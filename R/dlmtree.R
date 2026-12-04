@@ -688,6 +688,11 @@ dlmtree <- function(formula,
   if (any(is.na(mf)) & any(is.na(mf.zi)))
     stop("missing values in model data, use `complete.cases()` to subset data")
 
+  # Single-level factors (e.g. after subsetting) break model.matrix contrasts;
+  # convert to constant columns so they are dropped as collinear below
+  mf    <- fixSingleLevel(mf, tf)
+  mf.zi <- fixSingleLevel(mf.zi, tf.zi)
+
   # Response
   model$Y <- model.response(mf)
 
@@ -723,25 +728,22 @@ dlmtree <- function(formula,
 
   # Covariates for main model
   model$Z <- model.matrix(model$formula, data = mf)
-  QR <- qr(crossprod(model$Z))
-  model$Z <- model$Z[,sort(QR$pivot[seq_len(QR$rank)]), drop = F]
-  model$droppedCovar <- colnames(model$Z)[QR$pivot[-seq_len(QR$rank)]]
-  model$Z <- scaleModelMatrix(model$Z)
-  if (length(model$droppedCovar) > 0 & model$verbose) {
+  cc <- dropCollinear(model$Z)
+  model$Z <- scaleModelMatrix(cc$Z)
+  model$droppedCovar <- cc$dropped
+  if (length(model$droppedCovar) > 0 && model$verbose) {
     warning("variables {", paste0(model$droppedCovar, collapse = ", "), "} dropped due to perfect collinearity\n")
   }
-  rm(QR)
 
   # Covariates for ZI model
   model$Z.zi <- model.matrix(model$formula.zi, data = mf.zi)
-  QR.zi <- qr(crossprod(model$Z.zi)) 
-  model$Z.zi <- model$Z.zi[,sort(QR.zi$pivot[seq_len(QR.zi$rank)]), drop = F]
-  model$droppedCovar.zi <- colnames(model$Z.zi)[QR.zi$pivot[-seq_len(QR.zi$rank)]]
-  model$Z.zi <- scaleModelMatrix(model$Z.zi)
-  if (length(model$droppedCovar.zi) > 0 & model$verbose & family == "zinb") {
+  cc <- dropCollinear(model$Z.zi)
+  model$Z.zi <- scaleModelMatrix(cc$Z)
+  model$droppedCovar.zi <- cc$dropped
+  if (length(model$droppedCovar.zi) > 0 && model$verbose && family == "zinb") {
     warning("variables {", paste0(model$droppedCovar.zi, collapse = ", "), "} dropped due to perfect collinearity\n")
   }
-  rm(QR.zi)
+  rm(cc)
 
   # *** Scale data ***
   if (model$family == "gaussian") {

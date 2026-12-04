@@ -45,9 +45,10 @@ predict.hdlm <- function(x,
                          drop.unused.levels = TRUE)#,
                          #xlev = x$termLevels)
 
-  z       <- model.matrix(delete.response(x$formula), 
+  z       <- model.matrix(delete.response(x$formula),
                           new.mf)#,
                           #xlev = x$termLevels)
+  z       <- alignPredictZ(z, x$gamma, x$droppedCovar)
 
   n   <- nrow(z)
   mod <- lapply(x$modNames, function(m) {
