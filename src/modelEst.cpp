@@ -47,6 +47,33 @@ void tdlmModelEst(modelCtr *ctr){
 
 
 
+    // Binomial model
+    // * Update polya gamma vars
+    if (ctr->binomial) {
+      VectorXd psi  = ctr->fhat + Zgamma + ctr->deltaRE;
+      
+      // Latent variable, Omega
+      ctr->Omega    = rcpp_pgdraw(ctr->binomialSize, psi); 
+      ctr->Omega.array().max(1e-10); // reduce chance of divide by 0
+      ctr->Zw       = ctr->Omega.asDiagonal() * ctr->Z;
+
+      // Constructing V_gamma Inverse 
+      Eigen::MatrixXd VgInv(ctr->pZ, ctr->pZ); 
+      VgInv.triangularView<Eigen::Lower>() = ctr->Z.transpose() * ctr->Zw;
+      VgInv.diagonal().array() += 1 / 100000.0; 
+      VgInv.triangularView<Eigen::Upper>() = VgInv.transpose().eval(); 
+
+      // Constructing V_gamma = Inverse of V_gamma Inverse
+      ctr->Vg.triangularView<Eigen::Lower>() = 
+        VgInv.llt().solve(Eigen::MatrixXd::Identity(ctr->pZ, ctr->pZ));
+      ctr->Vg.triangularView<Eigen::Upper>() = ctr->Vg.transpose().eval();
+      
+      // Update the V_gamma cholesky using LLT Decomposition, Lower triangular part of matrix L
+      ctr->VgChol = ctr->Vg.llt().matrixL();
+      ctr->Ystar = ctr->kappa.array() / ctr->Omega.array();  // recalculate 'pseudo-Y' = kappa / omega, kappa = (y - n_b)/2
+    } // end update polya gamma vars (binomial model)
+
+
 
     // * Estimate random effects
     if (ctr->randomEffects) {
@@ -79,36 +106,6 @@ void tdlmModelEst(modelCtr *ctr){
                     &(xiDelta));
     } // end estimate random effect vars
 
-
-
-
-
-    // Binomial model
-    // * Update polya gamma vars
-    if (ctr->binomial) {
-      VectorXd psi  = ctr->fhat + Zgamma + ctr->deltaRE;
-      
-      // Latent variable, Omega
-      ctr->Omega    = rcpp_pgdraw(ctr->binomialSize, psi); 
-      ctr->Zw       = ctr->Omega.asDiagonal() * ctr->Z;
-
-      // Constructing V_gamma Inverse 
-      Eigen::MatrixXd VgInv(ctr->pZ, ctr->pZ); 
-      VgInv.triangularView<Eigen::Lower>() = ctr->Z.transpose() * ctr->Zw;
-      VgInv.diagonal().array() += 1 / 100000.0; 
-      VgInv.triangularView<Eigen::Upper>() = VgInv.transpose().eval(); 
-
-      // Constructing V_gamma = Inverse of V_gamma Inverse
-      ctr->Vg.triangularView<Eigen::Lower>() = 
-        VgInv.llt().solve(Eigen::MatrixXd::Identity(ctr->pZ, ctr->pZ));
-      ctr->Vg.triangularView<Eigen::Upper>() = ctr->Vg.transpose().eval();
-      
-      // Update the V_gamma cholesky using LLT Decomposition, Lower triangular part of matrix L
-      ctr->VgChol = ctr->Vg.llt().matrixL();
-      ctr->Ystar = ctr->kappa.array() / ctr->Omega.array();  // recalculate 'pseudo-Y' = kappa / omega, kappa = (y - n_b)/2
-      ctr->R = ctr->Ystar - ctr->fhat - ctr->deltaRE;
-    } // end update polya gamma vars (binomial model)
-
     
     // * Update sigma^2 and xi_sigma2
     if (!(ctr->binomial)) {
@@ -131,7 +128,11 @@ void tdlmModelEst(modelCtr *ctr){
 
         stop("\nNaN values (sigma) occured during model run, rerun model.\n");
       }
-    }
+    } // end sigma2 update
+
+    // Update ctr->R due to changes in random effects and Ystar (via Omega)
+    ctr->R = ctr->Ystar - ctr->fhat - ctr->deltaRE;
+    return;
 
 
 
@@ -248,6 +249,7 @@ void tdlmModelEst(modelCtr *ctr){
     const Eigen::VectorXd ZR = ctr->Zw.transpose() * (ctr->R);
     ctr->b2 = ctr->Vg * ZR;
     ctr->b2.noalias() += ctr->VgChol * as<Eigen::VectorXd>(rnorm(ctr->pZ, 0, sqrt(ctr->sigma2)));
+    return;
   } // End ZINB
 } // end tdlmModelEst function
 

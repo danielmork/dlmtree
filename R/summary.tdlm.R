@@ -54,7 +54,9 @@ summary.tdlm <- function(x, conf.level = 0.95, mcmc = FALSE, ...){
               "cilower"           = cilower,
               "ciupper"           = ciupper,
               "cumulative.effect" = cumulative.effect,
-              "formula"           = x$formula)
+              "formula"           = x$formula,
+              "droppedCovar"      = x$droppedCovar,
+              "droppedCovar.zi"   = x$droppedCovar.zi)
   
 
   if (!x$zinb) {

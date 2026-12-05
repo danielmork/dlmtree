@@ -19,6 +19,9 @@ print.summary.tdlnm <- function(x, digits = 3, ...)
 
   if (x$ctr$response != "zinb") {
     cat("\nFixed effect coefficients:\n")
+    if (length(x$droppedCovar) > 0) {
+      cat("dropped collinear covariates:", paste(x$droppedCovar, collapse = ", "),"\n")
+    }
     gamma.out <- data.frame("Mean" = round(x$gamma.mean, digits),
                             "Lower" = round(x$gamma.ci[1,], digits),
                             "Upper" = round(x$gamma.ci[2,], digits))
@@ -31,8 +34,8 @@ print.summary.tdlnm <- function(x, digits = 3, ...)
   } else {  # zinb
     # Print fixed effect coefficient results (ZINB - Binary)
     cat("\nFixed effects (ZI model):\n")
-    if (length(x$droppedCovar) > 0) {
-      cat("dropped collinear covariates:", paste(x$droppedCovar, collapse = ", "),"\n")
+    if (length(x$droppedCovar.zi) > 0) {
+      cat("dropped collinear covariates:", paste(x$droppedCovar.zi, collapse = ", "),"\n")
     }
 
     b1.out <- data.frame("Mean" = round(x$b1.mean, digits),
@@ -64,9 +67,6 @@ print.summary.tdlnm <- function(x, digits = 3, ...)
 
     # Print dispersion parameter, r
     cat("\nFixed effects (Dispersion):\n")
-    if (length(x$droppedCovar) > 0) {
-      cat("dropped collinear covariates:", paste(x$droppedCovar, collapse = ", "),"\n")
-    }
 
     r.out <- data.frame("Mean" = round(x$r.mean, digits),
                         "Lower" = round(x$r.ci[1], digits),

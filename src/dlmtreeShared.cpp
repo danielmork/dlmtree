@@ -49,7 +49,7 @@ double calcLogRatioHDLM(treeMHR mhr0,
     return(stepMhr + 
            (mhr.logVThetaChol - mhr0.logVThetaChol) +
            0.5 * (mhr.beta - mhr0.beta) -
-           (log(treevar) * 0.5 * (10 + mhr.totTerm - mhr0.totTerm)));
+           (log(treevar) * 0.5 * (mhr.totTerm - mhr0.totTerm)));
 
   } else { // Gaussian MHR
     return(stepMhr + 

@@ -21,6 +21,7 @@ summary.tdlmm <- function(x, conf.level = 0.95, marginalize = "mean", log10BF.cr
     "mix.prior"     = x$mixPrior,
     "formula"       = x$formula,
     "dropped.covar" = x$droppedCovar,
+    "dropped.covar.zi" = x$droppedCovar.zi,
     "ci.lims"       = c((1 - conf.level) / 2, 1 - (1 - conf.level) / 2),
     "log10BF.crit"  = log10BF.crit
   )
