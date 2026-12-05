@@ -11,6 +11,7 @@
 <url><loc>https://danielmork.github.io/dlmtree/index.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/news/index.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/adj_coexposure.html</loc></url>
+<url><loc>https://danielmork.github.io/dlmtree/reference/alignPredictZ.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/coExp.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/combine.models.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/combine.models.tdlmm.html</loc></url>
@@ -33,8 +34,10 @@
 <url><loc>https://danielmork.github.io/dlmtree/reference/dlnmEst.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/dlnmPLEst.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/drawTree.html</loc></url>
+<url><loc>https://danielmork.github.io/dlmtree/reference/dropCollinear.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/estDLM.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/exposureCov.html</loc></url>
+<url><loc>https://danielmork.github.io/dlmtree/reference/fixSingleLevel.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/get_sbd_dlmtree.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/index.html</loc></url>
 <url><loc>https://danielmork.github.io/dlmtree/reference/mixEst.html</loc></url>

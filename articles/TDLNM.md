@@ -60,7 +60,7 @@ tdlnm.fit <- dlmtree(formula = bwgaz ~ ChildSex + MomAge + MomPriorBMI +
 #> Burn-in % complete 
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
-#> MCMC iterations (est time: 16 seconds)
+#> MCMC iterations (est time: 20 seconds)
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
 #> Compiling results...
@@ -89,33 +89,33 @@ print(tdlnm.sum)
 #> 
 #> Fixed effect coefficients:
 #>                        Mean  Lower  Upper
-#> (Intercept)           0.186 -2.892  3.193
-#> *ChildSexM           -2.106 -2.127 -2.085
+#> (Intercept)           0.091 -3.067  3.023
+#> *ChildSexM           -2.105 -2.127 -2.085
 #> MomAge                0.001 -0.001  0.002
-#> *MomPriorBMI         -0.021 -0.023 -0.019
-#> RaceAsianPI           0.026 -0.101  0.156
-#> RaceBlack             0.030 -0.102  0.160
-#> Racewhite             0.012 -0.113  0.138
-#> *HispanicNonHispanic  0.256  0.232  0.278
-#> *SmkAnyY             -0.397 -0.442 -0.351
-#> *EstMonthConcept2     0.123  0.036  0.203
-#> *EstMonthConcept3     0.238  0.105  0.362
-#> *EstMonthConcept4     0.371  0.211  0.524
-#> *EstMonthConcept5     0.500  0.329  0.676
-#> *EstMonthConcept6     0.453  0.276  0.630
-#> *EstMonthConcept7     0.391  0.220  0.567
-#> *EstMonthConcept8     0.241  0.074  0.413
-#> *EstMonthConcept9     0.268  0.106  0.436
-#> *EstMonthConcept10    0.160  0.017  0.297
-#> *EstMonthConcept11    0.123  0.017  0.230
-#> EstMonthConcept12     0.014 -0.062  0.086
+#> *MomPriorBMI         -0.021 -0.022 -0.019
+#> RaceAsianPI           0.028 -0.095  0.156
+#> RaceBlack             0.033 -0.096  0.160
+#> Racewhite             0.014 -0.109  0.135
+#> *HispanicNonHispanic  0.256  0.233  0.278
+#> *SmkAnyY             -0.397 -0.442 -0.350
+#> *EstMonthConcept2     0.120  0.034  0.203
+#> *EstMonthConcept3     0.236  0.106  0.363
+#> *EstMonthConcept4     0.373  0.204  0.524
+#> *EstMonthConcept5     0.502  0.325  0.670
+#> *EstMonthConcept6     0.455  0.269  0.629
+#> *EstMonthConcept7     0.392  0.220  0.560
+#> *EstMonthConcept8     0.242  0.070  0.407
+#> *EstMonthConcept9     0.265  0.106  0.426
+#> *EstMonthConcept10    0.158  0.023  0.295
+#> *EstMonthConcept11    0.126  0.028  0.231
+#> EstMonthConcept12     0.018 -0.051  0.092
 #> ---
 #> * = CI does not contain zero
 #> 
 #> DLNM effect:
-#> range = [-0.047, 0.067]
-#> signal-to-noise = 0.411
-#> critical windows: 1-7,11-34 
+#> range = [-0.042, 0.062]
+#> signal-to-noise = 0.41
+#> critical windows: 4-6,10-34 
 #> 
 #> residual standard errors: 0.011
 ```

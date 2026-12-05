@@ -41,7 +41,7 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.1" id="dlmtree-121">dlmtree 1.2.1<a class="anchor" aria-label="anchor" href="#dlmtree-121"></a></h2>
-<p>bug fixes: * binary/logit models do not properly updated ctr-&gt;R after sampling </p>
+<p>bug fixes: * binary/logit models do not properly updated ctr-&gt;R after sampling  * dropping collinear columns would report incorrect column and incorrectly drop some columns with large mean and small spread * factor, character, or logical covariates with a single level (e.g. after subsetting) caused a “contrasts can be applied only to factors with 2 or more levels” error; these are now dropped as collinear with the intercept * <code><a href="../reference/summary.html">summary()</a></code> did not report dropped collinear covariates for TDLM, TDLNM, HDLM, and HDLMM models; ZINB summaries now report ZI and NB model dropped covariates separately * <code><a href="../reference/predict.html">predict()</a></code> for HDLM/HDLMM failed when the model had dropped collinear covariates; these columns are now removed from <code>new.data</code> with a warning * small efficiency improvements and bug fixes for HDLMM</p>
 </div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.0" id="dlmtree-120">dlmtree 1.2.0<a class="anchor" aria-label="anchor" href="#dlmtree-120"></a></h2><p class="text-muted">CRAN release: 2026-08-04</p>

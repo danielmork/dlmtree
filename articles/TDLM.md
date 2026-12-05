@@ -60,7 +60,7 @@ tdlm.fit <- dlmtree(formula = bwgaz ~ ChildSex + MomAge + MomPriorBMI +
     #> Burn-in % complete 
     #> [0--------25--------50--------75--------100]
     #>  ''''''''''''''''''''''''''''''''''''''''''
-    #> MCMC iterations (est time: 16 seconds)
+    #> MCMC iterations (est time: 20 seconds)
     #> [0--------25--------50--------75--------100]
     #>  ''''''''''''''''''''''''''''''''''''''''''
     #> Compiling results...
@@ -89,71 +89,71 @@ print(tdlm.sum)
     #> 
     #> Fixed effect coefficients:
     #>                        Mean  Lower  Upper
-    #> *(Intercept)          2.409  2.135  2.679
-    #> *ChildSexM           -2.106 -2.126 -2.086
+    #> *(Intercept)          2.408  2.139  2.666
+    #> *ChildSexM           -2.106 -2.126 -2.085
     #> MomAge                0.000 -0.001  0.002
     #> *MomPriorBMI         -0.021 -0.022 -0.019
-    #> RaceAsianPI           0.044 -0.082  0.173
-    #> RaceBlack             0.055 -0.077  0.186
-    #> Racewhite             0.035 -0.084  0.160
-    #> *HispanicNonHispanic  0.254  0.231  0.276
+    #> RaceAsianPI           0.043 -0.081  0.177
+    #> RaceBlack             0.053 -0.073  0.189
+    #> Racewhite             0.033 -0.084  0.164
+    #> *HispanicNonHispanic  0.254  0.231  0.278
     #> *SmkAnyY             -0.404 -0.451 -0.358
-    #> EstMonthConcept2     -0.053 -0.113  0.011
-    #> *EstMonthConcept3    -0.149 -0.215 -0.084
-    #> *EstMonthConcept4    -0.232 -0.299 -0.162
-    #> *EstMonthConcept5    -0.206 -0.265 -0.150
-    #> *EstMonthConcept6    -0.205 -0.259 -0.149
-    #> EstMonthConcept7     -0.034 -0.091  0.023
-    #> *EstMonthConcept8     0.140  0.077  0.205
-    #> *EstMonthConcept9     0.387  0.317  0.454
-    #> *EstMonthConcept10    0.367  0.300  0.431
-    #> *EstMonthConcept11    0.329  0.271  0.387
-    #> *EstMonthConcept12    0.127  0.075  0.181
+    #> EstMonthConcept2     -0.054 -0.114  0.007
+    #> *EstMonthConcept3    -0.150 -0.216 -0.082
+    #> *EstMonthConcept4    -0.232 -0.298 -0.165
+    #> *EstMonthConcept5    -0.207 -0.264 -0.149
+    #> *EstMonthConcept6    -0.205 -0.257 -0.152
+    #> EstMonthConcept7     -0.034 -0.090  0.021
+    #> *EstMonthConcept8     0.141  0.078  0.205
+    #> *EstMonthConcept9     0.387  0.319  0.452
+    #> *EstMonthConcept10    0.365  0.299  0.431
+    #> *EstMonthConcept11    0.328  0.269  0.387
+    #> *EstMonthConcept12    0.127  0.076  0.178
     #> ---
     #> * = CI does not contain zero
     #> 
     #> DLM effect:
     #> range = [-0.019, 0.008]
     #> signal-to-noise = 0.022
-    #> critical windows: 11-20 
+    #> critical windows: 11-20,36-37 
     #>              Mean  Lower  Upper
-    #> Period 1    0.002 -0.005  0.015
-    #> Period 2    0.000 -0.007  0.009
+    #> Period 1    0.002 -0.005  0.016
+    #> Period 2    0.000 -0.007  0.008
     #> Period 3   -0.002 -0.010  0.004
     #> Period 4   -0.003 -0.011  0.002
-    #> Period 5   -0.002 -0.008  0.004
+    #> Period 5   -0.002 -0.007  0.004
     #> Period 6   -0.001 -0.006  0.005
     #> Period 7   -0.001 -0.006  0.005
     #> Period 8   -0.002 -0.008  0.004
-    #> Period 9   -0.003 -0.013  0.004
+    #> Period 9   -0.003 -0.012  0.003
     #> Period 10  -0.003 -0.014  0.005
-    #> *Period 11 -0.016 -0.024 -0.007
-    #> *Period 12 -0.017 -0.024 -0.010
-    #> *Period 13 -0.018 -0.024 -0.012
-    #> *Period 14 -0.017 -0.022 -0.011
-    #> *Period 15 -0.017 -0.022 -0.011
+    #> *Period 11 -0.016 -0.024 -0.006
+    #> *Period 12 -0.017 -0.023 -0.011
+    #> *Period 13 -0.018 -0.023 -0.012
+    #> *Period 14 -0.017 -0.022 -0.012
+    #> *Period 15 -0.017 -0.023 -0.012
     #> *Period 16 -0.017 -0.022 -0.011
-    #> *Period 17 -0.018 -0.023 -0.012
-    #> *Period 18 -0.019 -0.030 -0.013
-    #> *Period 19 -0.019 -0.028 -0.011
-    #> *Period 20 -0.015 -0.024 -0.002
-    #> Period 21  -0.007 -0.019  0.002
+    #> *Period 17 -0.018 -0.024 -0.011
+    #> *Period 18 -0.019 -0.028 -0.014
+    #> *Period 19 -0.018 -0.025 -0.011
+    #> *Period 20 -0.015 -0.024 -0.003
+    #> Period 21  -0.006 -0.018  0.003
     #> Period 22  -0.003 -0.011  0.005
-    #> Period 23  -0.003 -0.012  0.002
+    #> Period 23  -0.004 -0.013  0.002
     #> Period 24  -0.002 -0.009  0.004
     #> Period 25  -0.001 -0.006  0.005
-    #> Period 26  -0.001 -0.005  0.005
+    #> Period 26  -0.001 -0.006  0.005
     #> Period 27  -0.001 -0.006  0.004
-    #> Period 28  -0.001 -0.007  0.003
-    #> Period 29  -0.002 -0.008  0.003
-    #> Period 30  -0.002 -0.009  0.003
-    #> Period 31  -0.002 -0.009  0.004
-    #> Period 32  -0.001 -0.008  0.006
-    #> Period 33   0.002 -0.005  0.009
+    #> Period 28  -0.001 -0.006  0.004
+    #> Period 29  -0.002 -0.007  0.003
+    #> Period 30  -0.002 -0.008  0.003
+    #> Period 31  -0.002 -0.009  0.003
+    #> Period 32  -0.002 -0.009  0.005
+    #> Period 33   0.002 -0.006  0.010
     #> Period 34   0.003 -0.004  0.011
     #> Period 35   0.005 -0.002  0.013
-    #> Period 36   0.007  0.000  0.016
-    #> Period 37   0.008  0.000  0.017
+    #> *Period 36  0.007  0.000  0.016
+    #> *Period 37  0.008  0.000  0.018
     #> ---
     #> * = CI does not contain zero
     #> 
