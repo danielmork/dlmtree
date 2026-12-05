@@ -688,6 +688,11 @@ dlmtree <- function(formula,
   if (any(is.na(mf)) & any(is.na(mf.zi)))
     stop("missing values in model data, use `complete.cases()` to subset data")
 
+  # Single-level factors (e.g. after subsetting) break model.matrix contrasts;
+  # convert to constant columns so they are dropped as collinear below
+  mf    <- fixSingleLevel(mf, tf)
+  mf.zi <- fixSingleLevel(mf.zi, tf.zi)
+
   # Response
   model$Y <- model.response(mf)
 
@@ -723,25 +728,22 @@ dlmtree <- function(formula,
 
   # Covariates for main model
   model$Z <- model.matrix(model$formula, data = mf)
-  QR <- qr(crossprod(model$Z))
-  model$Z <- model$Z[,sort(QR$pivot[seq_len(QR$rank)]), drop = F]
-  model$droppedCovar <- colnames(model$Z)[QR$pivot[-seq_len(QR$rank)]]
-  model$Z <- scaleModelMatrix(model$Z)
-  if (length(model$droppedCovar) > 0 & model$verbose) {
+  cc <- dropCollinear(model$Z)
+  model$Z <- scaleModelMatrix(cc$Z)
+  model$droppedCovar <- cc$dropped
+  if (length(model$droppedCovar) > 0 && model$verbose) {
     warning("variables {", paste0(model$droppedCovar, collapse = ", "), "} dropped due to perfect collinearity\n")
   }
-  rm(QR)
 
   # Covariates for ZI model
   model$Z.zi <- model.matrix(model$formula.zi, data = mf.zi)
-  QR.zi <- qr(crossprod(model$Z.zi)) 
-  model$Z.zi <- model$Z.zi[,sort(QR.zi$pivot[seq_len(QR.zi$rank)]), drop = F]
-  model$droppedCovar.zi <- colnames(model$Z.zi)[QR.zi$pivot[-seq_len(QR.zi$rank)]]
-  model$Z.zi <- scaleModelMatrix(model$Z.zi)
-  if (length(model$droppedCovar.zi) > 0 & model$verbose & family == "zinb") {
+  cc <- dropCollinear(model$Z.zi)
+  model$Z.zi <- scaleModelMatrix(cc$Z)
+  model$droppedCovar.zi <- cc$dropped
+  if (length(model$droppedCovar.zi) > 0 && model$verbose && family == "zinb") {
     warning("variables {", paste0(model$droppedCovar.zi, collapse = ", "), "} dropped due to perfect collinearity\n")
   }
-  rm(QR.zi)
+  rm(cc)
 
   # *** Scale data ***
   if (model$family == "gaussian") {
@@ -943,84 +945,60 @@ dlmtree <- function(formula,
     modNames    <- names(model$Mo)                     
     splitRules  <- strsplit(model$termRules, "&", TRUE)
 
-    rule <- sapply(splitRules, function(str) {
-              paste0(lapply(sort(str), function(rule) {
-                # no rule
-                if (length(rule) == 0) {
-                  return("")
-                # *** Continuous ***
-                # >=
-                } else if (length(spl <- strsplit(rule, ">=", TRUE)[[1]]) == 2) {
-                  return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] >= ",
-                                model$modSplitValRef[[as.numeric(spl[1]) + 1]][
-                                  as.numeric(spl[2]) + 1]))
-                # >
-                } else if (length(spl <- strsplit(rule, "<", TRUE)[[1]]) == 2) {
-                  return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] < ",
-                                model$modSplitValRef[[as.numeric(spl[1]) + 1]][
-                                  as.numeric(spl[2]) + 1]))
-                # *** Categorical ***
-                # in
-                } else if (length(spl <- strsplit(rule, "[]", TRUE)[[1]]) == 2) {
-                  inList <- paste0("c('", paste0(model$modSplitValRef[[
-                    as.numeric(spl[1]) + 1]][
-                      eval(parse(text = paste0("c(", spl[2], ")"))) + 1
-                    ], collapse = "','"), "')")
-                  return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
-                                "']] %in% ", inList))
-                # not in
-                } else if (length(spl <- strsplit(rule, "][", TRUE)[[1]]) == 2) {
-                  inList <- paste0("c('", paste0(model$modSplitValRef[[
-                    as.numeric(spl[1]) + 1]][
-                      eval(parse(text = paste0("c(", spl[2], ")"))) + 1
-                    ], collapse = "','"), "')")
-                  return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
-                                "']] %notin% ", inList))
-                } else {
-                  return("")
-                }
-              }), collapse = " & ")})
+    # Parse only distinct rule strings, then expand by lookup.
+    # The same rule is pushed once per DLM term in the C++ recording loop,
+    # so termRules typically holds ~100x more entries than distinct rules
+    parseRuleStr <- function(str) {
+      paste0(lapply(sort(str), function(rule) {
+        # no rule
+        if (length(rule) == 0) {
+          return("")
+        # *** Continuous ***
+        # >=
+        } else if (length(spl <- strsplit(rule, ">=", TRUE)[[1]]) == 2) {
+          return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] >= ",
+                        model$modSplitValRef[[as.numeric(spl[1]) + 1]][
+                          as.numeric(spl[2]) + 1]))
+        # >
+        } else if (length(spl <- strsplit(rule, "<", TRUE)[[1]]) == 2) {
+          return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] < ",
+                        model$modSplitValRef[[as.numeric(spl[1]) + 1]][
+                          as.numeric(spl[2]) + 1]))
+        # *** Categorical ***
+        # in
+        } else if (length(spl <- strsplit(rule, "[]", TRUE)[[1]]) == 2) {
+          inList <- paste0("c('", paste0(model$modSplitValRef[[
+            as.numeric(spl[1]) + 1]][
+              eval(parse(text = paste0("c(", spl[2], ")"))) + 1
+            ], collapse = "','"), "')")
+          return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
+                        "']] %in% ", inList))
+        # not in
+        } else if (length(spl <- strsplit(rule, "][", TRUE)[[1]]) == 2) {
+          inList <- paste0("c('", paste0(model$modSplitValRef[[
+            as.numeric(spl[1]) + 1]][
+              eval(parse(text = paste0("c(", spl[2], ")"))) + 1
+            ], collapse = "','"), "')")
+          return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
+                        "']] %notin% ", inList))
+        } else {
+          return("")
+        }
+      }), collapse = " & ")
+    }
+
+    # Main effect rules
+    uniqueRuleStr <- unique(model$termRules)
+    uniqueParsed  <- as.character(sapply(strsplit(uniqueRuleStr, "&", TRUE),
+                                         parseRuleStr))
+    rule <- uniqueParsed[match(model$termRules, uniqueRuleStr)]
 
     # Mixture interaction for hdlmm
     if (model$class == "hdlmm" & model$interaction > 0) {
-      splitRulesMIX <- strsplit(model$termRuleMIX, "&", TRUE) 
-      ruleMIX <- sapply(splitRulesMIX, function(str) {
-                paste0(lapply(sort(str), function(rule) {
-                  # no rule
-                  if (length(rule) == 0) {
-                    return("")
-                  # *** Continuous ***
-                  # >=
-                  } else if (length(spl <- strsplit(rule, ">=", TRUE)[[1]]) == 2) {
-                    return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] >= ",
-                                  model$modSplitValRef[[as.numeric(spl[1]) + 1]][
-                                    as.numeric(spl[2]) + 1]))
-                  # >
-                  } else if (length(spl <- strsplit(rule, "<", TRUE)[[1]]) == 2) {
-                    return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1], "']] < ",
-                                  model$modSplitValRef[[as.numeric(spl[1]) + 1]][
-                                    as.numeric(spl[2]) + 1]))
-                  # *** Categorical ***
-                  # in
-                  } else if (length(spl <- strsplit(rule, "[]", TRUE)[[1]]) == 2) {
-                    inList <- paste0("c('", paste0(model$modSplitValRef[[
-                      as.numeric(spl[1]) + 1]][
-                        eval(parse(text = paste0("c(", spl[2], ")"))) + 1
-                      ], collapse = "','"), "')")
-                    return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
-                                  "']] %in% ", inList))
-                  # not in
-                  } else if (length(spl <- strsplit(rule, "][", TRUE)[[1]]) == 2) {
-                    inList <- paste0("c('", paste0(model$modSplitValRef[[
-                      as.numeric(spl[1]) + 1]][
-                        eval(parse(text = paste0("c(", spl[2], ")"))) + 1
-                      ], collapse = "','"), "')")
-                    return(paste0("mod[['", modNames[as.numeric(spl[1]) + 1],
-                                  "']] %notin% ", inList))
-                  } else {
-                    return("")
-                  }
-                }), collapse = " & ")})
+      uniqueRuleStrMIX <- unique(model$termRuleMIX)
+      uniqueParsedMIX  <- as.character(sapply(strsplit(uniqueRuleStrMIX, "&", TRUE),
+                                              parseRuleStr))
+      ruleMIX <- as.character(uniqueParsedMIX[match(model$termRuleMIX, uniqueRuleStrMIX)])
     } else {
       ruleMIX = NA
     }
@@ -1043,7 +1021,7 @@ dlmtree <- function(formula,
 
     # *** Combine the rules and the exposure data frames for HDLM, HDLMM ***
     if (model$class == "hdlmm") {
-      # Combine DLM with rules with colnames
+    # Combine DLM with rules with colnames
       model$TreeStructs           <- cbind.data.frame(rule, model$TreeStructs)
       colnames(model$TreeStructs) <- c("Rule", "Iter", "Tree", "Mod", "dlmPair", "dlmTerm", "exp", "tmin", "tmax", "est", "kappa")
       
