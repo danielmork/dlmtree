@@ -5,6 +5,7 @@ bug fixes:
 * factor, character, or logical covariates with a single level (e.g. after subsetting) caused a "contrasts can be applied only to factors with 2 or more levels" error; these are now dropped as collinear with the intercept
 * `summary()` did not report dropped collinear covariates for TDLM, TDLNM, HDLM, and HDLMM models; ZINB summaries now report ZI and NB model dropped covariates separately
 * `predict()` for HDLM/HDLMM failed when the model had dropped collinear covariates; these columns are now removed from `new.data` with a warning
+* small efficiency improvements and bug fixes for HDLMM
 
 # dlmtree 1.2.0
 * added support for cluster random effects
