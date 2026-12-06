@@ -11379,7 +11379,7 @@ sim.hdlmm(sim = "A", n = 1000)
 #>         rep(0, pX)
 #>     }
 #> }
-#> <bytecode: 0x5a1c1ef86820>
-#> <environment: 0x5a1c2b059b88>
+#> <bytecode: 0x5895af448518>
+#> <environment: 0x5895b6da2eb0>
 #> 
 ```

@@ -156,7 +156,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> Burn-in % complete 
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
-#> MCMC iterations (est time: 0 seconds)
+#> MCMC iterations (est time: 2 seconds)
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
 #> Compiling results...
@@ -234,7 +234,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> 
 #> $formula
 #> y ~ .
-#> <environment: 0x5a1c18fc8798>
+#> <environment: 0x5895a9573158>
 #> 
 #> $droppedCovar
 #> character(0)
@@ -279,7 +279,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> Burn-in % complete 
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
-#> MCMC iterations (est time: 2 seconds)
+#> MCMC iterations (est time: 0 seconds)
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
 #> Compiling results...
@@ -3012,7 +3012,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> 
 #> $formula
 #> y ~ .
-#> <environment: 0x5a1c18fc8798>
+#> <environment: 0x5895a9573158>
 #> 
 #> $droppedCovar
 #> character(0)
@@ -3128,7 +3128,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> 
 #> $formula
 #> y ~ .
-#> <environment: 0x5a1c18fc8798>
+#> <environment: 0x5895a9573158>
 #> 
 #> $droppedCovar
 #> character(0)
@@ -3206,7 +3206,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> Burn-in % complete 
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
-#> MCMC iterations (est time: 14 seconds)
+#> MCMC iterations (est time: 12 seconds)
 #> [0--------25--------50--------75--------100]
 #>  ''''''''''''''''''''''''''''''''''''''''''
 #> Compiling results...
@@ -3312,7 +3312,7 @@ website](https://danielmork.github.io/dlmtree/).
 #> 
 #> $formula
 #> y ~ .
-#> <environment: 0x5a1c18fc8798>
+#> <environment: 0x5895a9573158>
 #> 
 #> $dropped.covar
 #> character(0)

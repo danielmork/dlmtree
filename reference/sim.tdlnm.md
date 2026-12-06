@@ -6550,8 +6550,8 @@ sim.tdlnm(sim = "A", error.to.signal = 1)
 #>         return(dlnm)
 #>     }
 #> }
-#> <bytecode: 0x5a1c1eb93958>
-#> <environment: 0x5a1c21900530>
+#> <bytecode: 0x5895af055570>
+#> <environment: 0x5895b1dd7290>
 #> 
 #> $cenval
 #> [1] 1
