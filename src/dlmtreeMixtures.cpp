@@ -590,9 +590,9 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
                             Named("sigma2")         = wrap(sigma2),
                             Named("nu")             = wrap(nu),
                             Named("tau")            = wrap(tau),
-                            Named("deltaCoef")    = wrap(deltaCoef),
-                            Named("deltaCoef2")   = wrap(deltaCoef2),
-                            Named("nuDelta")      = wrap(nuDelta),
+                            Named("deltaCoef")      = wrap(deltaCoef),
+                            Named("deltaCoef2")     = wrap(deltaCoef2),
+                            Named("nuDelta")        = wrap(nuDelta),
                             Named("gamma")          = wrap(gamma),
                             Named("termNodesMod")   = wrap(termNodesMod),
                             Named("termNodesDLM1")  = wrap(termNodesDLM1),
@@ -606,11 +606,11 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
                             Named("modInf")         = wrap(modInf),
                             Named("treeDLMAccept")  = wrap(dlmAccept),
                             Named("treeModAccept")  = wrap(modAccept),
-                            Named("fhat") = wrap(fhat)));
-                            //Named("totTerm") = wrap(totTerm),
-                            //Named("expInf") = wrap(expInf),
-                            //Named("mixInf") = wrap(mixInf),
-                            //Named("mixCount") = wrap(mixCount),
+                            Named("totTerm")        = wrap(totTerm),
+                            Named("expInf")         = wrap(expInf),
+                            Named("mixInf")         = wrap(mixInf),
+                            Named("mixCount")       = wrap(mixCount),
+                            Named("fhat")           = wrap(fhat)));
                             //));
 
 } // end dlmtreeTDLMMGaussian
