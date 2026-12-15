@@ -1,3 +1,8 @@
+# dlmtree 1.2.2
+bug fixes:
+* HDLMM with `cluster` random effects read the observation weights (`Omega`) out of bounds, causing crashes or incorrect random intercept estimates
+* random effect accumulators were updated with mismatched vector sizes when no `cluster` was given (all tree models)
+
 # dlmtree 1.2.1
 bug fixes:
 * binary/logit models do not properly updated ctr->R after sampling \Omega

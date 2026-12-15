@@ -74,8 +74,9 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
   ctr->VgChol = (ctr->Vg).llt().matrixL();
 
   // Binomial flag              
-  ctr->binomial = 0;  
-  ctr->zinb     = 0;  
+  ctr->binomial = 0;
+  ctr->zinb     = 0;
+  ctr->Omega.resize(ctr->n);            ctr->Omega.setOnes(); // unit weights; used by random effects update
 
 
   // *** Set up parameters for random effects model ***
@@ -458,8 +459,10 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
       (dgn->mixKappa)(ctr->record - 1)  = ctr->mixKappa;
 
       // Random effects
-      dgn->deltaCoef += ctr->deltaCoef / ctr->nRec;
-      dgn->deltaCoef2 += ctr->deltaCoef.array().square().matrix() / ctr->nRec;
+      if (ctr->randomEffects) {
+        dgn->deltaCoef += ctr->deltaCoef / ctr->nRec;
+        dgn->deltaCoef2 += ctr->deltaCoef.array().square().matrix() / ctr->nRec;
+      }
       dgn->nuDelta(ctr->record - 1) = ctr->nuDelta;
 
       // Interaction record
@@ -587,9 +590,9 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
                             Named("sigma2")         = wrap(sigma2),
                             Named("nu")             = wrap(nu),
                             Named("tau")            = wrap(tau),
-                            Named("deltaCoef")    = wrap(deltaCoef),
-                            Named("deltaCoef2")   = wrap(deltaCoef2),
-                            Named("nuDelta")      = wrap(nuDelta),
+                            Named("deltaCoef")      = wrap(deltaCoef),
+                            Named("deltaCoef2")     = wrap(deltaCoef2),
+                            Named("nuDelta")        = wrap(nuDelta),
                             Named("gamma")          = wrap(gamma),
                             Named("termNodesMod")   = wrap(termNodesMod),
                             Named("termNodesDLM1")  = wrap(termNodesDLM1),
@@ -603,11 +606,11 @@ Rcpp::List dlmtreeMixtures(const Rcpp::List model){
                             Named("modInf")         = wrap(modInf),
                             Named("treeDLMAccept")  = wrap(dlmAccept),
                             Named("treeModAccept")  = wrap(modAccept),
-                            Named("fhat") = wrap(fhat)));
-                            //Named("totTerm") = wrap(totTerm),
-                            //Named("expInf") = wrap(expInf),
-                            //Named("mixInf") = wrap(mixInf),
-                            //Named("mixCount") = wrap(mixCount),
+                            Named("totTerm")        = wrap(totTerm),
+                            Named("expInf")         = wrap(expInf),
+                            Named("mixInf")         = wrap(mixInf),
+                            Named("mixCount")       = wrap(mixCount),
+                            Named("fhat")           = wrap(fhat)));
                             //));
 
 } // end dlmtreeTDLMMGaussian

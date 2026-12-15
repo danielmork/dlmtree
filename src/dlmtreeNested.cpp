@@ -276,8 +276,10 @@ Rcpp::List dlmtreeNested(const Rcpp::List model)
       dgn->fhat += ctr->fhat;
 
       // Random effects
-      dgn->deltaCoef += ctr->deltaCoef / ctr->nRec;
-      dgn->deltaCoef2 += ctr->deltaCoef.array().square().matrix() / ctr->nRec;
+      if (ctr->randomEffects) {
+        dgn->deltaCoef += ctr->deltaCoef / ctr->nRec;
+        dgn->deltaCoef2 += ctr->deltaCoef.array().square().matrix() / ctr->nRec;
+      }
       dgn->nuDelta(ctr->record - 1) = ctr->nuDelta;
     } // end record
 
